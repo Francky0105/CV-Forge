@@ -43,6 +43,10 @@ export default function Editor({ id, initialTitle, initialTemplate, initialPalet
     await save();
     window.open(`/api/cvs/${id}/pdf`, "_blank");
   }
+  async function exportWord() {
+    await save();
+    window.open(`/api/cvs/${id}/word`, "_blank");
+  }
 
   /* ---------- helpers d'édition ---------- */
   const set = (p: Partial<CVData>) => setD((x) => ({ ...x, ...p }));
@@ -93,6 +97,7 @@ export default function Editor({ id, initialTitle, initialTemplate, initialPalet
         <div className="flex items-center gap-3">
           <span className="text-xs text-white/50">{status === "saving" ? "Enregistrement…" : status === "saved" ? "Enregistré ✓" : ""}</span>
           <button onClick={exportPdf} className="text-sm px-4 py-2 rounded-lg bg-brand text-white font-semibold">⤓ PDF</button>
+          <button onClick={exportWord} className="text-sm px-4 py-2 rounded-lg bg-white/10 text-white font-semibold">Word</button>
         </div>
       </header>
 

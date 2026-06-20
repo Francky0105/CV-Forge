@@ -10,5 +10,5 @@ COPY package.json package-lock.json* ./
 RUN npm install
 COPY . .
 RUN npx prisma generate && npm run build
-EXPOSE 3000
+EXPOSE 3001
 CMD ["sh", "-c", "npx prisma db push && npm run start"]

@@ -42,14 +42,14 @@ npm run db:seed             # (optionnel) compte démo : demo@cvforge.app / demo
 
 ### 4. Lancer en développement
 ```bash
-npm run dev                 # http://localhost:3000
+npm run dev                 # http://localhost:3001
 ```
 
 ### 5. Production
 ```bash
 npm run build && npm run start
 # ou via Docker :
-docker build -t cvforge . && docker run -p 3000:3000 --env-file .env cvforge
+docker build -t cvforge . && docker run -p 3001:3001 --env-file .env cvforge
 ```
 
 ## Variables d'environnement (`.env`)
@@ -57,7 +57,7 @@ docker build -t cvforge . && docker run -p 3000:3000 --env-file .env cvforge
 |-----|-------------|
 | `DATABASE_URL` | Chaîne de connexion PostgreSQL |
 | `NEXTAUTH_SECRET` | Secret de signature des sessions (obligatoire) |
-| `NEXTAUTH_URL` | URL publique de l'app (ex. `http://localhost:3000`) |
+| `NEXTAUTH_URL` | URL publique de l'app (ex. `http://localhost:3001`) |
 
 ## Structure
 ```
