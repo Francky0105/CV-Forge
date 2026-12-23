@@ -1,11 +1,12 @@
-import Link from "next/link";
 import { TEMPLATES } from "@/lib/palettes";
+import BrandLogo from "@/components/BrandLogo";
+import Link from "next/link";
 
 export default function Landing() {
   return (
     <main className="min-h-screen">
       <header className="flex items-center justify-between px-7 py-4">
-        <span className="font-display text-2xl font-bold">CV<span className="text-brand italic">Forge</span></span>
+        <BrandLogo />
         <nav className="flex gap-3 text-sm">
           <Link href="/login" className="px-4 py-2 rounded-lg hover:bg-black/5">Connexion</Link>
           <Link href="/register" className="px-4 py-2 rounded-lg bg-ink text-white font-semibold">Créer un compte</Link>
@@ -27,7 +28,7 @@ export default function Landing() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 pb-24">
-        <h2 className="text-center text-sm uppercase tracking-widest text-ink/50 font-bold mb-6">8 modèles, une douzaine de palettes</h2>
+        <h2 className="text-center text-sm uppercase tracking-widest text-ink/50 font-bold mb-6">9 modèles, 22 palettes</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {TEMPLATES.map((t) => (
             <div key={t.id} className="bg-white rounded-2xl border border-black/5 p-5 shadow-sm">

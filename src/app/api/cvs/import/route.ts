@@ -9,6 +9,15 @@ import { cvDataFromText, importedTitle, normalizeImportedData } from "@/lib/cv-i
 
 export const runtime = "nodejs";
 
+function stripNullChars(value: unknown): any {
+  if (typeof value === "string") return value.replace(/\u0000/g, "");
+  if (Array.isArray(value)) return value.map(stripNullChars);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, stripNullChars(item)]));
+  }
+  return value;
+}
+
 async function uid() {
   const s = await getServerSession(authOptions);
   return (s?.user as any)?.id as string | undefined;
@@ -31,8 +40,8 @@ export async function POST(req: Request) {
     }
 
     const jsonData = tryParseCVForgeJson(imported.text);
-    const data = jsonData ?? cvDataFromText(imported.text);
-    const title = importedTitle(data, imported.sourceName);
+    const data = stripNullChars(jsonData ?? cvDataFromText(imported.text));
+    const title = stripNullChars(importedTitle(data, imported.sourceName)) as string;
 
     const cv = await prisma.cV.create({
       data: {

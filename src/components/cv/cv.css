@@ -387,3 +387,34 @@
 /* Classic cl-m1 : profil-h avec bonne marge depuis le haut de cellule */
 .tpl-classic .cl-m1 .profil-h { margin-top:0 }
 .tpl-classic .profil-h + .cl-summary { margin-top:6px }
+
+/* Dates des formations : mêmes couleurs que les dates des expériences */
+.cv-root .edu .m b{
+  color:var(--accent-text);
+  font-weight:700;
+}
+.tpl-onyx .edu .m b{color:var(--accent)}
+
+/* Les entreprises sont visuellement distinctes des descriptions de réalisations. */
+.cv-root .jm .org,
+.cv-root .cl-jm .org{
+  font-size:11.5px;
+  color:var(--accent-dark);
+}
+
+/* Hiérarchie des tailles : poste > entreprise > description. */
+.cv-root .jr,
+.cv-root .cl-jr{
+  font-size:13px;
+}
+
+/* Titres de sections plus visibles : Profil, Expérience, Projets, Langues, etc. */
+.tpl-aurora h2{font-size:15px}
+.tpl-horizon h2{font-size:14.5px}
+.tpl-onyx h2{font-size:18px}
+.tpl-slate h2{font-size:14.5px}
+.tpl-editorial h2{font-size:19px}
+.tpl-chronicle h2{font-size:15px}
+.tpl-spectrum h2{font-size:14.5px}
+.tpl-vertex h2{font-size:14.5px}
+.tpl-classic h2{font-size:14.5px}

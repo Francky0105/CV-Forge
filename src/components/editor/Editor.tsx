@@ -1,9 +1,9 @@
 "use client";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import CVRenderer from "@/components/cv/CVRenderer";
-import { PALETTES, TEMPLATES, DOMAINS, paletteById } from "@/lib/palettes";
+import { DOMAINS, paletteById, PALETTES, TEMPLATES } from "@/lib/palettes";
 import type { CVData, TemplateId } from "@/lib/types";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Props = { id: string; initialTitle: string; initialTemplate: TemplateId; initialPalette: string; initialData: CVData };
 
@@ -267,7 +267,7 @@ export default function Editor({ id, initialTitle, initialTemplate, initialPalet
                 {PALETTES.map((p) => (
                   <button key={p.id} onClick={() => setPalette(p.id)} title={p.name}
                     className={`w-7 h-7 rounded-full ${palette === p.id ? "ring-2 ring-ink ring-offset-1" : ""}`}
-                    style={{ background: `linear-gradient(135deg, ${p.accent} 50%, ${p.dark} 50%)` }} />
+                    style={{ background: `linear-gradient(135deg, ${p.soft} 0 58%, ${p.accent} 58% 82%, ${p.dark} 82%)` }} />
                 ))}
               </div>
             </div>

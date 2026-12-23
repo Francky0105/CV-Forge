@@ -13,6 +13,16 @@ export const PALETTES: Palette[] = [
   { id: "graphite", name: "Or / Ardoise",accent: "#b08d57", dark: "#1b1e27", soft: "#e7dcc6", text: "#8a6a38" },
   { id: "slateblue",name: "Ardoise",     accent: "#3f6f8f", dark: "#1f2d3a", soft: "#cfe0ea", text: "#2f566f" },
   { id: "plum",     name: "Prune",       accent: "#7c46e0", dark: "#2a1b45", soft: "#ddd0f5", text: "#6a2bd0" },
+  { id: "cloud",    name: "Nuage",       accent: "#64748b", dark: "#334155", soft: "#e8edf3", text: "#475569" },
+  { id: "sage",     name: "Sauge claire", accent: "#6b8f71", dark: "#30483a", soft: "#dde9df", text: "#4d7055" },
+  { id: "powderblue", name: "Bleu poudre",accent: "#5d82a8", dark: "#29425f", soft: "#ddeaf5", text: "#456985" },
+  { id: "blush",    name: "Rose pâle",    accent: "#bd7186", dark: "#4d3038", soft: "#f3dde3", text: "#965466" },
+  { id: "lavender", name: "Lavande",      accent: "#806caf", dark: "#372d55", soft: "#e9e3f3", text: "#66518d" },
+  { id: "peach",    name: "Pêche",        accent: "#c77d52", dark: "#513929", soft: "#f8e4d4", text: "#9d6040" },
+  { id: "lemon",    name: "Citron",       accent: "#9a8734", dark: "#494124", soft: "#f3ecc7", text: "#746820" },
+  { id: "aqua",     name: "Aigue-marine", accent: "#469b9d", dark: "#244d51", soft: "#d6eeee", text: "#34787b" },
+  { id: "sand",     name: "Sable",        accent: "#a68a63", dark: "#4b4235", soft: "#ede6d8", text: "#806744" },
+  { id: "white",    name: "Blanc perle",  accent: "#7a7a78", dark: "#383937", soft: "#f1f0eb", text: "#595957" },
 ];
 
 export const DEFAULT_PALETTE = "ocre";

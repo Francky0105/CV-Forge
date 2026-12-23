@@ -6,7 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxdamage1 libxext6 libxfixes3 libxrandr2 libxkbcommon0 wget \
   && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+ARG DATABASE_URL=postgresql://cvforge:cvforge@localhost:5432/cvforge?schema=public
 COPY package.json package-lock.json* ./
+COPY prisma ./prisma
 RUN npm install
 COPY . .
 RUN npx prisma generate && npm run build

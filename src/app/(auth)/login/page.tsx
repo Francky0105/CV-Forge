@@ -3,6 +3,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Login() {
   const r = useRouter();
@@ -18,6 +19,7 @@ export default function Login() {
   return (
     <main className="min-h-screen grid place-items-center px-4">
       <form onSubmit={submit} className="w-full max-w-sm bg-white rounded-2xl border border-black/5 shadow-sm p-7">
+        <div className="mb-6"><BrandLogo /></div>
         <h1 className="font-display text-2xl font-bold mb-1">Connexion</h1>
         <p className="text-sm text-ink/60 mb-5">Accède à tes CV enregistrés.</p>
         {err && <div className="mb-3 text-sm text-red-600 bg-red-50 rounded-lg p-2">{err}</div>}
