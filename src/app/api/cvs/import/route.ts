@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { PDFParse } from "pdf-parse";
-import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 import mammoth from "mammoth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -107,19 +105,8 @@ function tryParseCVForgeJson(text: string) {
 }
 
 async function extractPdfText(buffer: Buffer) {
-  try {
-    return await extractPdfTextWithPdfJs(pdfjs, buffer);
-  } catch {
-    // Fall through to the parser below.
-  }
-
-  const parser = new PDFParse({ data: new Uint8Array(buffer) });
-  try {
-    const result = await parser.getText({ parseHyperlinks: true, pageJoiner: "\n" });
-    return result.text ?? "";
-  } finally {
-    await parser.destroy?.();
-  }
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  return extractPdfTextWithPdfJs(pdfjs, buffer);
 }
 
 async function extractPdfTextWithPdfJs(pdfjs: any, buffer: Buffer) {
