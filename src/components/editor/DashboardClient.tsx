@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { paletteById, TEMPLATES } from "@/lib/palettes";
+import BrandLogo from "@/components/BrandLogo";
 
 interface Item { id: string; title: string; template: string; palette: string; updatedAt: string }
 
@@ -19,6 +20,12 @@ export default function DashboardClient({ name, cvs }: { name: string; cvs: Item
   async function create() {
     setBusy(true);
     const res = await fetch("/api/cvs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: "Mon CV" }) });
+    setBusy(false);
+    if (res.ok) { const cv = await res.json(); r.push(`/editor/${cv.id}`); }
+  }
+  async function addFranck() {
+    setBusy(true);
+    const res = await fetch("/api/cvs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ preset: "franck" }) });
     setBusy(false);
     if (res.ok) { const cv = await res.json(); r.push(`/editor/${cv.id}`); }
   }
@@ -59,7 +66,7 @@ export default function DashboardClient({ name, cvs }: { name: string; cvs: Item
   return (
     <main className="min-h-screen">
       <header className="flex items-center justify-between px-7 py-4 border-b border-black/5 bg-white/70">
-        <span className="font-display text-xl font-bold">CV<span className="text-brand italic">Forge</span></span>
+        <BrandLogo />
         <div className="flex items-center gap-4 text-sm">
           <span className="text-ink/60">Bonjour, {name || "vous"}</span>
           <button onClick={() => signOut({ callbackUrl: "/" })} className="px-3 py-1.5 rounded-lg hover:bg-black/5">Déconnexion</button>
@@ -72,6 +79,9 @@ export default function DashboardClient({ name, cvs }: { name: string; cvs: Item
           <div className="flex items-center gap-2">
             <button onClick={() => setImportOpen((x) => !x)} className="px-4 py-2.5 rounded-xl bg-white border border-black/10 font-semibold shadow-sm">
               Importer
+            </button>
+            <button onClick={addFranck} disabled={busy} className="px-4 py-2.5 rounded-xl bg-white border border-black/10 font-semibold shadow-sm disabled:opacity-60">
+              Charger CV Franck
             </button>
             <button onClick={create} disabled={busy} className="px-5 py-2.5 rounded-xl bg-brand text-white font-semibold shadow-lg shadow-brand/30 disabled:opacity-60">
               + Nouveau CV

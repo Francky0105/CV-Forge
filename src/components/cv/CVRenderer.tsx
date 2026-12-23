@@ -1,7 +1,8 @@
+import { displayName, expDates, hasAny, initials, nameLines, splitItems } from "@/lib/cv-helpers";
+import type { CVData, Palette, TemplateId } from "@/lib/types";
 import React from "react";
+// @ts-ignore: CSS side-effect imports are handled by the bundler.
 import "./cv.css";
-import type { CVData, TemplateId, Palette } from "@/lib/types";
-import { displayName, nameLines, initials, expDates, splitItems, hasAny } from "@/lib/cv-helpers";
 
 const PATHS: Record<string, React.ReactNode> = {
   pin:(<><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.4"/></>),
@@ -35,7 +36,7 @@ const Langs=({d}:P)=>(<>{d.languages.filter(l=>l.name.trim()).map((l,i)=>(<div c
 const Edu=({d}:P)=>(<>{d.education.filter(e=>e.degree.trim()).map((e,i)=>{
   const range=[e.start,e.end].filter(Boolean).join(" – ");
   return(<div className="edu" key={i}><div className="d">{e.degree}</div>
-    <div className="m">{[e.school,range].filter(Boolean).join(" · ")}{e.note?" · "+e.note:""}</div></div>);
+    <div className="m">{e.school}{e.school&&range?" · ":""}{range&&<b>{range}</b>}{e.note&&(e.school||range?" · ":"")+e.note}</div></div>);
 })}</>);
 const Certs=({d}:P)=>(<>{(d.certifications||[]).filter(c=>c.name.trim()).map((c,i)=>(
   <div className="cert" key={i}><div className="d">{c.name}</div>
@@ -54,7 +55,7 @@ const hasProject=(d:CVData)=>hasAny(d.projects||[],p=>!!p.name.trim());
 const MainSections=({d}:P)=>(<>
   <h2>Expérience</h2>
   <div className="tl">{expList(d).map((e,i)=>(<div className="job" key={i}><div className="jr">{e.role}</div>
-    <div className="jm">{e.org}{e.org&&" · "}<b>{expDates(e)}</b></div><Bullets b={e.bullets}/></div>))}</div>
+    <div className="jm"><span className="org">{e.org}</span>{e.org&&" · "}<b>{expDates(e)}</b></div><Bullets b={e.bullets}/></div>))}</div>
   {hasEdu(d)&&(<><h2>Formation</h2><Edu d={d}/></>)}
   {hasCert(d)&&(<><h2>Certifications</h2><Certs d={d}/></>)}
   {hasProject(d)&&(<><h2>Projets</h2><Projects d={d}/></>)}
@@ -62,7 +63,7 @@ const MainSections=({d}:P)=>(<>
 const MainSectionsFlat=({d}:P)=>(<>
   <h2>Expérience</h2>
   {expList(d).map((e,i)=>(<div className="job" key={i}><div className="jr">{e.role}</div>
-    <div className="jm">{e.org}{e.org&&" · "}<b>{expDates(e)}</b></div><Bullets b={e.bullets}/></div>))}
+    <div className="jm"><span className="org">{e.org}</span>{e.org&&" · "}<b>{expDates(e)}</b></div><Bullets b={e.bullets}/></div>))}
   {hasEdu(d)&&(<><h2>Formation</h2><Edu d={d}/></>)}
   {hasCert(d)&&(<><h2>Certifications</h2><Certs d={d}/></>)}
   {hasProject(d)&&(<><h2>Projets</h2><Projects d={d}/></>)}
@@ -133,7 +134,7 @@ function Onyx({d}:P){
       {expList(d).map((e,i)=>(
         <div className="job" key={i}>
           <div className="jhead"><span className="jr">{e.role}</span><span className="jd">{expDates(e)}</span></div>
-          <div className="jm">{e.org}</div><Bullets b={e.bullets}/>
+          <div className="jm"><span className="org">{e.org}</span></div><Bullets b={e.bullets}/>
         </div>))}
       <div className="grid">
         <div><h2>Compétences</h2><SkillsPills d={d}/></div>
@@ -171,7 +172,7 @@ function Slate({d}:P){
         {expList(d).map((e,i)=>(
           <div className="job" key={i}>
             <div className="jhead"><span className="jr">{e.role}</span><span className="jd">{expDates(e)}</span></div>
-            <div className="jm">{e.org}</div><Bullets b={e.bullets}/></div>))}
+            <div className="jm"><span className="org">{e.org}</span></div><Bullets b={e.bullets}/></div>))}
         {hasEdu(d)&&(<><h2>Formation</h2><Edu d={d}/></>)}
         {hasCert(d)&&(<><h2>Certifications</h2><Certs d={d}/></>)}
         {hasProject(d)&&(<><h2>Projets</h2><Projects d={d}/></>)}
@@ -193,7 +194,7 @@ function Editorial({d}:P){
       {expList(d).map((e,i)=>(
         <div className="job" key={i}>
           <div className="yr">{expDates(e)}</div>
-          <div><div className="jr">{e.role}</div><div className="jm">{e.org}</div><Bullets b={e.bullets}/></div>
+          <div><div className="jr">{e.role}</div><div className="jm"><span className="org">{e.org}</span></div><Bullets b={e.bullets}/></div>
         </div>))}
       <div className="grid">
         <div><h2>Compétences</h2><SkillsPills d={d}/></div>
@@ -221,7 +222,7 @@ function Chronicle({d}:P){
       {expList(d).map((e,i)=>(
         <div className="job" key={i}>
           <div className="chip">{expDates(e)}</div>
-          <div><div className="jr">{e.role}</div><div className="jm">{e.org}</div><Bullets b={e.bullets}/></div>
+          <div><div className="jr">{e.role}</div><div className="jm"><span className="org">{e.org}</span></div><Bullets b={e.bullets}/></div>
         </div>))}
       <div className="grid">
         <div><h2>Compétences</h2>{d.skillGroups.filter(g=>g.items.trim()).map((g,i)=>(
@@ -318,7 +319,7 @@ function Classic({d}:P){
         {expList(d).map((e,i)=>(
           <div className="cl-job" key={i}>
             <div className="cl-jhead"><span className="cl-jr">{e.role}</span><span className="cl-jd">{expDates(e)}</span></div>
-            <div className="cl-jm">{e.org}</div><Bullets b={e.bullets}/>
+            <div className="cl-jm"><span className="org">{e.org}</span></div><Bullets b={e.bullets}/>
           </div>))}
         {hasEdu(d)&&(<><h2>Formation</h2><Edu d={d}/></>)}
         {hasCert(d)&&(<><h2>Certifications</h2><Certs d={d}/></>)}

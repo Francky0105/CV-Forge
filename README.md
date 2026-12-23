@@ -25,7 +25,7 @@ Application **full-stack** pour créer, personnaliser et gérer des CV au design
 
 ### 1. Pré-requis
 - Node.js 20+
-- Docker (pour PostgreSQL) — ou un PostgreSQL déjà installé
+- Docker Desktop (pour le démarrage conteneurisé) — ou un PostgreSQL déjà installé
 
 ### 2. Installation
 ```bash
@@ -35,7 +35,7 @@ cp .env.example .env        # puis renseigne NEXTAUTH_SECRET (openssl rand -base
 
 ### 3. Base de données
 ```bash
-docker compose up -d        # lance PostgreSQL sur le port 5432
+docker compose up -d db     # lance PostgreSQL sur le port 5434
 npx prisma db push          # crée les tables
 npm run db:seed             # (optionnel) compte démo : demo@cvforge.app / demo1234
 ```
@@ -48,9 +48,14 @@ npm run dev                 # http://localhost:3001
 ### 5. Production
 ```bash
 npm run build && npm run start
-# ou via Docker :
-docker build -t cvforge . && docker run -p 3001:3001 --env-file .env cvforge
 ```
+
+### Démarrage complet avec Docker
+Après avoir copié `.env.example` vers `.env` et remplacé `NEXTAUTH_SECRET` par une valeur générée, démarre l'application et PostgreSQL avec :
+```bash
+docker compose up --build
+```
+L'application est disponible sur <http://localhost:3001>. Compose attend que PostgreSQL soit prêt, puis l'application crée/met à jour le schéma Prisma au démarrage. Pour arrêter les conteneurs, utilise `docker compose down` ; les données PostgreSQL restent conservées dans le volume `cvforge_db`.
 
 ## Variables d'environnement (`.env`)
 | Clé | Description |
@@ -79,3 +84,6 @@ src/app/api/                 auth, register, cvs (CRUD), cvs/[id]/pdf
 - Stockage des photos sur S3/R2
 - Duplication de CV, versions, partage par lien public
 - Modèles supplémentaires et import LinkedIn
+
+## Token Sonaqube
+sqa_1c2cce72ffa0327ed6d5b82b8bca854b79947e04

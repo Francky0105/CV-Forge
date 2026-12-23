@@ -28,12 +28,25 @@ model CV {
   template  String   @default("aurora")
   palette   String   @default("ocre")
   data      Json     // structure CVData (voir src/lib/types.ts)
+  shareToken String? @unique
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions  CVVersion[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+}
+
+model CVVersion {
+  id        String   @id @default(cuid())
+  cvId      String
+  label     String   @default("")
+  snapshot  Json
+  cv        CV       @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([cvId])
 }
 
 // --- Tables NextAuth (Auth.js) ---
