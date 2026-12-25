@@ -23,6 +23,10 @@ export const PALETTES: Palette[] = [
   { id: "aqua",     name: "Aigue-marine", accent: "#469b9d", dark: "#244d51", soft: "#d6eeee", text: "#34787b" },
   { id: "sand",     name: "Sable",        accent: "#a68a63", dark: "#4b4235", soft: "#ede6d8", text: "#806744" },
   { id: "white",    name: "Blanc perle",  accent: "#7a7a78", dark: "#383937", soft: "#f1f0eb", text: "#595957" },
+  { id: "navy-ats", name: "Bleu marine", accent: "#1d4e89", dark: "#17324d", soft: "#dce8f3", text: "#173f70" },
+  { id: "pine-ats", name: "Pin", accent: "#176b52", dark: "#153b31", soft: "#dcebe5", text: "#145640" },
+  { id: "plum-ats", name: "Prune foncé", accent: "#743b63", dark: "#3e2438", soft: "#eee1eb", text: "#633451" },
+  { id: "charcoal", name: "Charbon", accent: "#4b5563", dark: "#252b33", soft: "#e5e7eb", text: "#374151" },
 ];
 
 export const DEFAULT_PALETTE = "ocre";
@@ -37,6 +41,8 @@ export const TEMPLATES: TemplateMeta[] = [
   { id: "spectrum",  name: "Spectrum",  blurb: "Header créatif coloré, niveaux de compétence.",            usesPhoto: true,  recommended: ["design", "market"] },
   { id: "vertex",    name: "Vertex",    blurb: "Bloc d'en-tête sombre affirmé, photo à gauche du nom.",   usesPhoto: true,  recommended: ["dev", "design"] },
   { id: "classic",   name: "Classic",   blurb: "Deux colonnes épurées, fidèle au CV original de l'app.",  usesPhoto: false, recommended: ["dev", "engineer", "other"] },
+  { id: "ats", name: "ATS — Classique", blurb: "Une colonne, rubriques standard et texte simple, sans photo ni pictogrammes.", usesPhoto: false },
+  { id: "ats-compact", name: "ATS — Compact", blurb: "Version une colonne plus dense, avec les mêmes rubriques standard.", usesPhoto: false },
 ];
 
 export interface Domain { id: string; label: string; pal: string; tpl: string; title: string }

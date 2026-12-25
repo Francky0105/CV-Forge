@@ -37,7 +37,7 @@ cp .env.example .env        # puis renseigne NEXTAUTH_SECRET (openssl rand -base
 ```bash
 docker compose up -d db     # lance PostgreSQL sur le port 5434
 npx prisma db push          # crée les tables
-npm run db:seed             # (optionnel) compte démo : demo@cvforge.app / demo1234
+npm run db:seed             # crée/réinitialise le compte démo : demo@cvforge.app / demo1234
 ```
 
 ### 4. Lancer en développement
@@ -56,6 +56,8 @@ Après avoir copié `.env.example` vers `.env` et remplacé `NEXTAUTH_SECRET` pa
 docker compose up --build
 ```
 L'application est disponible sur <http://localhost:3001>. Compose attend que PostgreSQL soit prêt, puis l'application crée/met à jour le schéma Prisma au démarrage. Pour arrêter les conteneurs, utilise `docker compose down` ; les données PostgreSQL restent conservées dans le volume `cvforge_db`.
+
+Pour créer ou réinitialiser le compte démo dans cette base, exécute `docker compose exec app npm run db:seed`.
 
 ## Variables d'environnement (`.env`)
 | Clé | Description |

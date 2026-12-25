@@ -329,9 +329,37 @@ function Classic({d}:P){
   );
 }
 
+function ATS({d, compact = false}:{d:CVData;compact?:boolean}){
+  return(
+    <div className={`cv-root tpl-ats${compact?" tpl-ats-compact":""}`}>
+      <header>
+        <div className="name">{displayName(d)}</div>
+        {d.title&&<div className="role">{d.title}</div>}
+        <div className="ats-contacts">{contactItems(d).map((c,i)=><span key={i}>{c.v}</span>)}</div>
+      </header>
+      {d.summary&&<section><h2>Profil professionnel</h2><p>{d.summary}</p></section>}
+      <section>
+        <h2>Expérience professionnelle</h2>
+        {expList(d).map((e,i)=><div className="ats-entry" key={i}>
+          <div className="ats-entry-title">{e.role}</div>
+          <div className="ats-meta">{[e.org,expDates(e)].filter(Boolean).join(" | ")}</div>
+          <Bullets b={e.bullets}/>
+        </div>)}
+      </section>
+      {d.skillGroups.some(g=>g.items.trim())&&<section><h2>Compétences</h2><SkillsText d={d}/></section>}
+      {hasEdu(d)&&<section><h2>Formation</h2><Edu d={d}/></section>}
+      {hasCert(d)&&<section><h2>Certifications</h2><Certs d={d}/></section>}
+      {hasProject(d)&&<section><h2>Projets</h2><Projects d={d}/></section>}
+      {hasLang(d)&&<section><h2>Langues</h2><Langs d={d}/></section>}
+      {d.interests&&<section><h2>Centres d’intérêt</h2><p>{d.interests}</p></section>}
+    </div>
+  );
+}
+
 const MAP:Record<TemplateId,(p:P)=>JSX.Element>={
   aurora:Aurora,horizon:Horizon,onyx:Onyx,slate:Slate,
   editorial:Editorial,chronicle:Chronicle,spectrum:Spectrum,vertex:Vertex,classic:Classic,
+  ats:({d})=><ATS d={d}/>,"ats-compact":({d})=><ATS d={d} compact/>,
 };
 export default function CVRenderer({data,template,palette}:{data:CVData;template:TemplateId;palette:Palette}){
   const Tpl=MAP[template]??Aurora;

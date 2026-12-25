@@ -256,11 +256,12 @@ export default function Editor({ id, initialTitle, initialTemplate, initialPalet
                 {TEMPLATES.map((t) => (
                   <button key={t.id} onClick={() => setTemplate(t.id)} title={t.blurb}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold border-2 ${template === t.id ? "border-ink bg-white" : "border-transparent bg-white/70"}`}>
-                    {t.name}
+                    {t.name}{t.id.startsWith("ats") && <span className="ml-1.5 text-[9px] uppercase tracking-wide text-emerald-700">Texte simple</span>}
                   </button>
                 ))}
               </div>
             </div>
+            <p className="pl-[4.5rem] text-[10px] text-ink/50">Les modèles ATS privilégient une lecture linéaire. La couleur reste décorative et ne change pas l’analyse automatique.</p>
             <div className="flex items-center gap-3 flex-wrap">
               <span className="text-[11px] font-bold uppercase tracking-wider text-ink/50 w-16">Couleur</span>
               <div className="flex gap-2 flex-wrap flex-1">

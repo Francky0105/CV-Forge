@@ -32,7 +32,8 @@ export interface CVData {
 
 export type TemplateId =
   | "aurora" | "horizon" | "onyx" | "slate"
-  | "editorial" | "chronicle" | "spectrum" | "vertex" | "classic";
+  | "editorial" | "chronicle" | "spectrum" | "vertex" | "classic"
+  | "ats" | "ats-compact";
 
 export interface TemplateMeta {
   id: TemplateId;

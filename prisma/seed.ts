@@ -12,7 +12,7 @@ async function main() {
   const passwordHash = await bcrypt.hash("demo1234", 12);
   const user = await prisma.user.upsert({
     where: { email },
-    update: {},
+    update: { name: "Compte Démo", passwordHash },
     create: { email, name: "Compte Démo", passwordHash },
   });
 
